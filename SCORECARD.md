@@ -187,7 +187,7 @@ from 3,266 to 4,409 bytes, roughly 806 to 1,090 tokens.
 0.1.11 changes one tool description, one dependency range and the Node range: the 0.1.10 → 0.1.11
 package diff, read from both npm tarballs, touches the `lint_project` description (it now names the
 last fallback, `**/*.sol`, after `contracts/` and `src/`), solhint-mcp's direct `glob` dependency
-(^14.0.4 → ^15.0.0, a major version, which resolves to 15.0.5), `engines.node` (`>=20.0.0` →
+(^14.0.4 → ^15.0.0, a major version; the CI install resolves 15.0.5), `engines.node` (`>=20.0.0` →
 `20 || >=22`, the same range glob 15 declares), the README and the npm description and keywords.
 The other dependencies are unchanged, and the other source files are byte-identical. The glob
 major bump is covered by execution: every `lint_project` case in §2.4d globs the fixture, and all
@@ -197,13 +197,13 @@ annotations are identical; only the `lint_project` description differs, and the 
 from 4,409 to 4,437 bytes. Node 21 is excluded, but the kit itself requires Node 22 or later, so
 the range changes nothing for kit users. Install: integrity matches the pin; no install scripts.
 
-Since 0.1.10, scanners also report GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g (glob, `ignore`
-patterns) and GHSA-c859-jr93-m5j4 (minimatch `escape()`), all moderate, all through Solhint 6.2.5's
-own glob 13.0.7 and minimatch 10.2.6, on 0.1.10 and 0.1.11 alike. None is reachable: Solhint's
-file globbing, which passes no `ignore` option, is never called by the server, and the server's
-own glob call uses one fixed relative ignore pattern on glob 15.0.5, outside every affected
-range. Moving to `^15.0.0` takes the affected glob 14.0.4–14.0.5 out of solhint-mcp's own declared
-range; that is hygiene, not a fix to an exposure.
+Advisories, for the record: GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g (glob) and
+GHSA-c859-jr93-m5j4 (minimatch), all moderate, affect only Solhint 6.2.5's nested glob 13.0.7 and
+minimatch 10.2.6. `npm audit` reports 4 moderate findings on both 0.1.10 and 0.1.11. None is
+reachable: Solhint's `globSync` sits in `processPath`, which the server never calls, and the
+server's own glob call passes a constant ignore pattern. With `^15.0.0`, solhint-mcp's own declared
+glob range no longer includes 14.0.4–14.0.5, the versions those two glob advisories name; that is
+hygiene.
 
 ### 2.5 forge-test-mcp
 
