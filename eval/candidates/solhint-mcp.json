@@ -6,8 +6,8 @@
   "install": {
     "type": "npm",
     "package": "solhint-mcp",
-    "version": "0.1.10",
-    "integrity": "sha512-VsTpkMiUJVUJxoDLs2C2wDd0Pmav5RoR7gZ1UTeSPJdJb9WpzEd+stGmDLuyyRiVf7yW4MSkrTznLm1hbJSqjA==",
+    "version": "0.1.11",
+    "integrity": "sha512-T5V9/KM75q3r3ot46K6adUUwvfsEy77LZ2+CkiIiioIt9tcCa3d3ASl3uqvWvppR+Od+XtfMcvkVTHxjiEzeNw==",
     "bin": "solhint-mcp"
   },
   "transport": "stdio",
