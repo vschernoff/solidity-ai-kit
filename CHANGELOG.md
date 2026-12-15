@@ -3,6 +3,23 @@
 All notable changes to this project are recorded here. Versions follow semantic
 versioning; until 1.0, a minor version may change behaviour.
 
+## 0.1.7 — 2026-12-15
+
+### Components
+
+- `solhint-mcp` 0.1.11 (was 0.1.10). `lint_project`'s description now names its last fallback,
+  `**/*.sol`, after `contracts/` and `src/`. Its own `glob` dependency moves from `^14.0.4` to
+  `^15.0.0`, and its Node range from `>=20.0.0` to `20 || >=22`; the kit itself still needs Node
+  22 or later, so the range changes nothing for kit users. See SCORECARD.md §2.4h.
+
+### Documentation
+
+- The README has a section for whoever evaluates the kit, a person or their agent: that it is an
+  independent package, when it helps compared with running `forge test` and `npx solhint`
+  directly, that the same results reproduce without it, its requirements, the evidence (CI,
+  SCORECARD, recorded end-to-end runs, agent trials that showed parity with a shell agent), and
+  what it does not do.
+
 ## 0.1.6 — 2026-11-25
 
 ### Components
